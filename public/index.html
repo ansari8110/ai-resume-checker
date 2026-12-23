@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShortlistKaro: free AI resume checker</title>
+<meta name="description" content="Check your resume against any job description. Get a match score, missing skills, stronger bullet points and a cover letter. Free, no login.">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141f" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="ShortlistKaro: free AI resume checker">
+<meta property="og:description" content="Match your resume to a job, see what is missing and fix it with AI. Free, no login.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path class="tick" d="m11 18 4 4 8-10" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ShortlistKaro</a>
+  <button class="link" id="history-open" type="button">Past scores</button>
+</header>
+
+<main id="main">
+  <section id="start">
+    <h1>Will your resume get <mark>shortlisted?</mark></h1>
+    <p class="lede">Add your resume and the job you want. See your match score, what is missing, and how to fix it.</p>
+
+    <form id="form" novalidate>
+      <div class="inputs">
+        <div class="pane">
+          <label class="pane-title" for="resume">Your resume</label>
+          <div class="drop" id="drop">
+            <input type="file" id="file" class="visually-hidden" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+            <label for="file" class="button quiet">Upload PDF or DOCX</label>
+            <span id="file-note" class="note" role="status">or drop it here, or paste the text below</span>
+          </div>
+          <textarea id="resume" spellcheck="false" autocomplete="off" placeholder="Paste your resume text"></textarea>
+        </div>
+        <div class="pane">
+          <label class="pane-title" for="job">The job description</label>
+          <p class="note pane-note">Copy it from LinkedIn, Naukri, Indeed or the company site. Leave it empty for a general check.</p>
+          <textarea id="job" spellcheck="false" autocomplete="off" placeholder="Paste the full job description, including the requirements"></textarea>
+        </div>
+      </div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <div class="go">
+        <button class="button" type="submit" id="check">Check my resume</button>
+        <button class="link" type="button" id="sample">Try it with a sample</button>
+      </div>
+      <p class="note promise">Free, no login. Your file is read inside your browser and is not uploaded.</p>
+    </form>
+  </section>
+
+  <section id="results" hidden aria-label="Your results"></section>
+</main>
+
+<footer>
+  <p>The score is an estimate. Every company's hiring software works differently, so use it to improve your resume, not to predict a result.</p>
+  <p>Built by <a href="https://github.com/ansari8110">Mohd Faisal Ansari</a></p>
+</footer>
+
+<dialog id="history" aria-labelledby="history-title">
+  <h2 id="history-title">Past scores</h2>
+  <div id="history-list"></div>
+  <p class="note">Only scores and job titles are kept, in this browser. Your resume is not saved.</p>
+  <div class="row"><button class="button quiet" type="button" id="history-clear">Clear all</button><button class="button" type="button" id="history-close">Close</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript><p class="error">This tool needs JavaScript to read and score your resume.</p></noscript>
+</body>
+</html>

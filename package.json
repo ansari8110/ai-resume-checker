@@ -1,0 +1,12 @@
+{
+  "name": "ai-resume-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks a resume against a job description, scores it and suggests fixes.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "npx wrangler pages dev"
+  },
+  "license": "MIT"
+}
